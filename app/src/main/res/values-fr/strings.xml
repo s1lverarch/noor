@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="widget_daily_verse_name">Verset du jour Noor</string>
+    <string name="widget_daily_verse_desc">Verset coranique quotidien et prochaine prière</string>
+
+    <string name="nav_prayer">Prières</string>
+    <string name="nav_quran">Coran</string>
+    <string name="nav_qibla">Qibla</string>
+    <string name="nav_tasbih">Tasbih</string>
+    <string name="nav_live">Direct</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Chourouk</string>
+    <string name="prayer_dhuhr">Dhouhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Icha</string>
+    <string name="prayer_jumuah">Joumou\'a</string>
+
+    <string name="next_prayer">Prochaine prière</string>
+    <string name="in_countdown">dans %1$s</string>
+    <string name="iqamah_in">Iqamah +%1$d min</string>
+    <string name="detect_location">Détecter GPS</string>
+    <string name="select_city">Choisir une ville</string>
+    <string name="mosque_tv_mode">Mode TV Mosquée</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="adhan_notifications">Notifications Adhan</string>
+    <string name="daily_verse_title">Verset du jour</string>
+    <string name="ad_free_badge">100% Gratuit • Sans publicité</string>
+
+    <string name="quran_title">Saint Coran</string>
+    <string name="search_surah">Rechercher une sourate…</string>
+    <string name="ayahs_count">%1$d versets</string>
+    <string name="meccan">Mecquoise</string>
+    <string name="medinan">Médinoise</string>
+    <string name="reciter_label">Récitateur</string>
+    <string name="translation_label">Traduction</string>
+    <string name="play_surah">Lire la sourate MP3</string>
+    <string name="pause_audio">Pause</string>
+    <string name="bookmarks_filter">Favoris</string>
+    <string name="show_translation">Afficher la traduction</string>
+
+    <string name="qibla_title">Boussole Qibla</string>
+    <string name="qibla_bearing">%1$d° du Nord</string>
+    <string name="distance_to_makkah">%1$d km vers la Kaaba</string>
+    <string name="qibla_aligned">Aligné vers la Qibla</string>
+    <string name="calibrate_compass">Déplacez le téléphone en 8 pour calibrer</string>
+    <string name="sensor_unavailable">Capteur indisponible — cap réel affiché</string>
+
+    <string name="tasbih_title">Tasbih Numérique</string>
+    <string name="tap_to_count">Toucher pour compter</string>
+    <string name="reset_counter">Réinitialiser</string>
+    <string name="target_label">Objectif</string>
+    <string name="total_dhikr">Total du jour : %1$d</string>
+    <string name="cycle_completed">Cycle terminé !</string>
+
+    <string name="live_title">Haramain en Direct</string>
+    <string name="saudi_quran_tv">Saudi Quran TV — La Mecque</string>
+    <string name="saudi_sunnah_tv">Saudi Sunnah TV — Médine</string>
+    <string name="live_badge">DIRECT</string>
+    <string name="watch_hls">Flux intégré</string>
+    <string name="watch_youtube_embed">YouTube Direct</string>
+    <string name="open_youtube_app">Ouvrir dans YouTube</string>
+
+    <string name="mosque_mode_exit">Quitter le mode TV</string>
+    <string name="adhan_header">Adhan</string>
+    <string name="iqamah_header">Iqamah</string>
+
+    <string name="language_label">Langue de l\'app et traduction</string>
+    <string name="calculation_method">Méthode de calcul</string>
+    <string name="madhab_label">École juridique (Asr)</string>
+    <string name="adhan_sound_label">Son de l\'Adhan</string>
+    <string name="reminder_offset_label">Rappel avant l\'Adhan</string>
+    <string name="liquid_glass_theme">Verre Liquide &amp; Material You</string>
+    <string name="test_adhan_notif">Tester l\'alerte Adhan</string>
+    <string name="android_auto_ready">Compatible Android Auto &amp; TV Mosquée</string>
+    <string name="mosque_name_label">Nom de la mosquée</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Noor - Muslim OPS Prayer App",
+  "description": "Ad-free Open-Source Muslim prayer times, Quran reader & MP3, Qibla compass, Tasbih, Saudi Quran & Sunnah live streams, Mosque TV mode, Android Auto, and daily verse widget.",
+  "requestFramePermissions": [Notfications],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
