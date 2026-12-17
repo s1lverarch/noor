@@ -1,4 +1,8 @@
-# Noor
+<p align="center">
+  <img src="docs/noor.png" width="112" alt="">
+</p>
+
+<h1 align="center">Noor</h1>
 
 **Noor** is a privacy-first **FOSS Android app** designed with a dark charcoal-plum and lilac interface—built from the ground up **without Google Play Services, Firebase, or proprietary SDKs**.
 
@@ -18,6 +22,18 @@
 - **Bundled Typography** — Ships with local `Comfortaa` and `IBM Plex Sans Arabic` font files in `res/font/`—no runtime font downloads required.
 - **Home Screen Widget** — Includes **Noor | Daily Verse** for a daily Quranic verse and next prayer time right on your home screen.
 - **Coming Soon to F-Droid** — Built with open-source components in mind for F-Droid availability.
+
+---
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=s1lverarch%2Fnoor&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=s1lverarch/noor&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=s1lverarch/noor&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=s1lverarch/noor&type=Date" />
+ </picture>
+</a>
 
 ---
 
@@ -43,9 +59,7 @@
 
 ## Getting the Beta APK
 
-1. Open the **Actions** tab on [GitHub](https://github.com/s1lverarch/noor/actions).
-2. Select the latest passing **Build Beta APK** workflow run on the `beta` branch.
-3. Scroll to **Artifacts**, download **`noor-beta-apk`**, extract the `.zip`, and install the `.apk` on your Android device.
+Download The
 
 *(F-Droid listing coming soon.)*
 
