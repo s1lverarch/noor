@@ -8,9 +8,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-val AmiriFontFamily = FontFamily(Font(R.font.amiri, FontWeight.Normal))
-val OutfitFontFamily = FontFamily(Font(R.font.outfit, FontWeight.Normal))
-val JakartaFontFamily = FontFamily(Font(R.font.plus_jakarta_sans, FontWeight.Normal))
+val AmiriFontFamily = FontFamily(Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal))
+val OutfitFontFamily = FontFamily(Font(R.font.comfortaa_regular, FontWeight.Normal))
+val JakartaFontFamily = FontFamily(Font(R.font.comfortaa_regular, FontWeight.Normal))
 
 val NoorTypography =
   Typography(
