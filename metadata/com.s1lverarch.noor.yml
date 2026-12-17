@@ -1,0 +1,25 @@
+Categories:
+  - Religion
+  - Time
+License: GPL-3.0-or-later
+SourceCode: https://github.com/s1lverarch/noor
+IssueTracker: https://github.com/s1lverarch/noor/issues
+
+AutoName: Noor
+
+RepoType: git
+Repo: https://github.com/s1lverarch/noor.git
+
+Builds:
+  - versionName: 1.12.16-beta
+    versionCode: 11216
+    commit: 011c012a3519b4304069f8d50c2a42e6111571b5
+    subdir: app
+    gradle:
+      - yes
+    output: build/outputs/apk/release/app-release-unsigned.apk
+
+AutoUpdateMode: None
+UpdateCheckMode: Tags
+CurrentVersion: 1.12.16-beta
+CurrentVersionCode: 11216
