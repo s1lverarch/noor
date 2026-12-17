@@ -4,13 +4,13 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Geocoder
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.tasks.CancellationTokenSource
+import android.os.Looper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.coroutines.resume
@@ -28,27 +28,72 @@ object LocationHelper {
   @SuppressLint("MissingPermission")
   suspend fun detectCurrentLocation(context: Context): DetectedLocation? =
     withContext(Dispatchers.IO) {
-      val fused = LocationServices.getFusedLocationProviderClient(context)
+      val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return@withContext null
       var location: Location? = null
-      try {
-        location =
-          suspendCancellableCoroutine { cont ->
-            val cts = CancellationTokenSource()
-            fused
-              .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, cts.token)
-              .addOnSuccessListener { loc -> cont.resume(loc) }
-              .addOnFailureListener { cont.resume(null) }
-            cont.invokeOnCancellation { cts.cancel() }
+
+      val providers = listOf(
+        LocationManager.NETWORK_PROVIDER,
+        LocationManager.GPS_PROVIDER,
+        LocationManager.PASSIVE_PROVIDER,
+      ).filter { provider ->
+        try {
+          lm.isProviderEnabled(provider)
+        } catch (_: Throwable) {
+          false
+        }
+      }
+
+      if (providers.isNotEmpty()) {
+        try {
+          location = withTimeoutOrNull(8_000L) {
+            suspendCancellableCoroutine { cont ->
+              val listeners = mutableListOf<LocationListener>()
+              fun cleanup() {
+                listeners.forEach { listener ->
+                  try {
+                    lm.removeUpdates(listener)
+                  } catch (_: Throwable) {
+                  }
+                }
+                listeners.clear()
+              }
+
+              cont.invokeOnCancellation { cleanup() }
+
+              for (provider in providers) {
+                val listener = object : LocationListener {
+                  override fun onLocationChanged(loc: Location) {
+                    if (cont.isActive) {
+                      cleanup()
+                      cont.resume(loc)
+                    }
+                  }
+                }
+                listeners += listener
+                try {
+                  lm.requestLocationUpdates(provider, 0L, 0f, listener, Looper.getMainLooper())
+                } catch (_: Throwable) {
+                }
+              }
+            }
           }
-      } catch (_: Throwable) {
+        } catch (_: Throwable) {
+        }
       }
 
       if (location == null) {
         try {
-          val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-          location =
-            lm?.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
-              ?: lm?.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+          location = listOf(
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.GPS_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER,
+          ).firstNotNullOfOrNull { provider ->
+            try {
+              lm.getLastKnownLocation(provider)
+            } catch (_: Throwable) {
+              null
+            }
+          }
         } catch (_: Throwable) {
         }
       }
