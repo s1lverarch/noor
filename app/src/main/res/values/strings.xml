@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">Noor</string>
-    <string name="widget_daily_verse_name">Noor Daily Verse</string>
+    <string name="widget_daily_verse_name">Noor | Daily Verse</string>
     <string name="widget_daily_verse_desc">Daily Quranic verse and next prayer time</string>
 
     <!-- Navigation -->
-    <string name="nav_prayer">Prayer</string>
+    <string name="nav_prayer">Your Prayer</string>
     <string name="nav_quran">Quran</string>
     <string name="nav_qibla">Qibla</string>
     <string name="nav_tasbih">Tasbih</string>
@@ -29,17 +29,17 @@
     <string name="settings_title">Settings</string>
     <string name="adhan_notifications">Adhan &amp; Alerts</string>
     <string name="daily_verse_title">Daily Inspiration</string>
-    <string name="ad_free_badge">100% Free • No Ads</string>
+    <string name="ad_free_badge">100% FOSS • No Ads</string>
 
     <!-- Quran Screen -->
     <string name="quran_title">Holy Quran</string>
     <string name="search_surah">Search Surah or number…</string>
     <string name="ayahs_count">%1$d Ayahs</string>
-    <string name="meccan">Meccan</string>
+    <string name="meccan">Mecca</string>
     <string name="medinan">Medinan</string>
     <string name="reciter_label">Reciter</string>
     <string name="translation_label">Translation</string>
-    <string name="play_surah">Play Surah MP3</string>
+    <string name="play_surah">Play Surah</string>
     <string name="pause_audio">Pause</string>
     <string name="bookmarks_filter">Bookmarks</string>
     <string name="show_translation">Show Translation</string>

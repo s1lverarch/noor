@@ -28,7 +28,7 @@
         android:required="false" />
 
     <application
-        android:name=".NoorApplicatio"
+        android:name=".NoorApplication"
         android:allowBackup="true"
         android:banner="@drawable/banner_noor"
         android:dataExtractionRules="@xml/data_extraction_rules"
