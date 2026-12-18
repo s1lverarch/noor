@@ -19,8 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import com.s1lverarch.noor.data.local.ArabicFontFace
-import com.s1lverarch.noor.data.local.ThemeMode
+import com.s1lverarch.noor.domain.model.ThemeMode
 
 private val DarkColorScheme = darkColorScheme(
   primary = LilacSoft,
@@ -57,11 +56,11 @@ private val LightColorScheme = lightColorScheme(
   tertiary = GoldBronze,
   onTertiary = Color(0xFFFFFFFF),
   background = LilacMist,
-  onBackground = InkDark,
+  onBackground = Color(0xFF1A1424),
   surface = LightGlassSurface,
-  onSurface = InkDark,
+  onSurface = Color(0xFF1A1424),
   surfaceVariant = Color(0xFFE9E0F6),
-  onSurfaceVariant = InkMuted,
+  onSurfaceVariant = Color(0xFF5D5570),
   outline = GoldBronze,
   outlineVariant = Color(0xFFD5C8E8),
   error = Color(0xFFB3261E),
@@ -132,7 +131,6 @@ fun NoorTheme(
   dynamicColor: Boolean = false,
   uiScale: Float = 1f,
   textScale: Float = 1f,
-  arabicFace: ArabicFontFace = ArabicFontFace.BALOO_BHAIJAAN_2,
   content: @Composable () -> Unit,
 ) {
   val systemDark = isSystemInDarkTheme()
@@ -156,9 +154,8 @@ fun NoorTheme(
   }
 
   val glassColors = if (darkTheme) darkGlassColors() else lightGlassColors()
-  val typography = noorTypography(
+  val typography = buildNoorTypography(
     scale = textScale.coerceIn(0.8f, 1.4f),
-    arabicFace = arabicFace,
   )
 
   val view = LocalView.current
