@@ -32,7 +32,12 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Verify Gradle settings and task graph
+        run: ./gradlew tasks --dry-run -Dorg.gradle.java.installations.auto-download=false --no-daemon
+
       - name: Assemble APK
+        env:
+          ORG_GRADLE_JAVA_INSTALLATIONS_AUTO_DOWNLOAD: "false"
         run: ./gradlew :app:assembleDebug --build-cache --no-daemon
 
       - name: Rename APK output
