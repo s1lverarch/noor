@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -36,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -82,14 +82,14 @@ fun NoorAmbientBackdrop(
       drawRect(
         color = glass.goldAccent.copy(alpha = 0.08f),
         topLeft = topLeft,
-        size = androidx.compose.ui.geometry.Size(rectSize, rectSize),
+        size = Size(rectSize, rectSize),
         style = Stroke(width = 1.5.dp.toPx()),
       )
       rotate(degrees = 45f, pivot = center) {
         drawRect(
-          color = glass.emeraldAccent.copy(alpha = 0.09f),
+          color = glass.accentSecondary.copy(alpha = 0.09f),
           topLeft = topLeft,
-          size = androidx.compose.ui.geometry.Size(rectSize, rectSize),
+          size = Size(rectSize, rectSize),
           style = Stroke(width = 1.5.dp.toPx()),
         )
       }
@@ -251,9 +251,14 @@ fun FloatingAudioMiniBar(
           )
         LinearProgressIndicator(
           progress = { progress },
-          modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(50)),
+          modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(30)),
         )
       }
     }
   }
 }
+```[cite: 1]
+
+### What Changed
+* Replaced `glass.emeraldAccent` on line 90 with `glass.accentSecondary` to match `NoorGlassColors`[cite: 1].
+* Kept `glass.goldAccent` intact (which now resolves cleanly after your `Theme.kt` update) and simplified `Size(...)` / removed the unused `width` import[cite: 1].
