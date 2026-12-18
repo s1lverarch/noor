@@ -24,22 +24,22 @@ import com.s1lverarch.noor.domain.model.ThemeMode
 private val DarkColorScheme = darkColorScheme(
   primary = LilacSoft,
   onPrimary = MarineAbyss,
-  primaryContainer = EmeraldDeep,
+  primaryContainer = Color(0xFF261D36),
   onPrimaryContainer = LilacBright,
   secondary = LilacBright,
   onSecondary = MarineAbyss,
-  secondaryContainer = EmeraldMid,
+  secondaryContainer = Color(0xFF33264A),
   onSecondaryContainer = LilacMist,
   tertiary = GoldWarm,
   onTertiary = MarineAbyss,
   background = MarineAbyss,
-  onBackground = SandLight,
-  surface = MarineSurface,
-  onSurface = SandLight,
-  surfaceVariant = EmeraldDeep,
-  onSurfaceVariant = SandMuted,
+  onBackground = Color(0xFFF4EFFA),
+  surface = Color(0xFF141318),
+  onSurface = Color(0xFFF4EFFA),
+  surfaceVariant = Color(0xFF261D36),
+  onSurfaceVariant = Color(0xFFC7BBD9),
   outline = GoldBronze,
-  outlineVariant = EmeraldMid,
+  outlineVariant = Color(0xFF33264A),
   error = Color(0xFFFF8A80),
   onError = Color(0xFF3E0907),
 )
@@ -57,7 +57,7 @@ private val LightColorScheme = lightColorScheme(
   onTertiary = Color(0xFFFFFFFF),
   background = LilacMist,
   onBackground = Color(0xFF1A1424),
-  surface = LightGlassSurface,
+  surface = Color(0xFFFCF9FF),
   onSurface = Color(0xFF1A1424),
   surfaceVariant = Color(0xFFE9E0F6),
   onSurfaceVariant = Color(0xFF5D5570),
@@ -154,9 +154,7 @@ fun NoorTheme(
   }
 
   val glassColors = if (darkTheme) darkGlassColors() else lightGlassColors()
-  val typography = buildNoorTypography(
-    scale = textScale.coerceIn(0.8f, 1.4f),
-  )
+  val typography = buildNoorTypography()
 
   val view = LocalView.current
   if (!view.isInEditMode) {

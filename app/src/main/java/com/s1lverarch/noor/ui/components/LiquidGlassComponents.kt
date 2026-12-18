@@ -257,8 +257,3 @@ fun FloatingAudioMiniBar(
     }
   }
 }
-```[cite: 1]
-
-### What Changed
-* Replaced `glass.emeraldAccent` on line 90 with `glass.accentSecondary` to match `NoorGlassColors`[cite: 1].
-* Kept `glass.goldAccent` intact (which now resolves cleanly after your `Theme.kt` update) and simplified `Size(...)` / removed the unused `width` import[cite: 1].

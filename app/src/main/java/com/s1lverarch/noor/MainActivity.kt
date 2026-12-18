@@ -7,6 +7,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -20,24 +24,15 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTimeFilled
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.outlined.MoreHoriz
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.LiveTv
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -56,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -69,7 +65,9 @@ import com.s1lverarch.noor.media.NoorAudioController
 import com.s1lverarch.noor.ui.NoorViewModel
 import com.s1lverarch.noor.ui.components.FloatingAudioMiniBar
 import com.s1lverarch.noor.ui.components.NoorAmbientBackdrop
+import com.s1lverarch.noor.ui.components.SpinIcon
 import com.s1lverarch.noor.ui.screens.LiveTvScreen
+import com.s1lverarch.noor.ui.screens.MoreScreen
 import com.s1lverarch.noor.ui.screens.MosqueTvScreen
 import com.s1lverarch.noor.ui.screens.PrayerHomeScreen
 import com.s1lverarch.noor.ui.screens.QiblaScreen
@@ -78,8 +76,6 @@ import com.s1lverarch.noor.ui.screens.SettingsSheet
 import com.s1lverarch.noor.ui.screens.TasbihScreen
 import com.s1lverarch.noor.ui.theme.LocalNoorGlass
 import com.s1lverarch.noor.ui.theme.NoorTheme
-import com.s1lverarch.noor.ui.components.SpinIcon
-import com.s1lverarch.noor.ui.screens.MoreScreen
 
 object NoorRoutes {
   const val PRAYER = "prayer"
@@ -87,8 +83,8 @@ object NoorRoutes {
   const val QIBLA = "qibla"
   const val TASBIH = "tasbih"
   const val LIVE = "live"
-  const val SETTINGS = "settings"
   const val MORE = "more"
+  const val SETTINGS = "settings"
 }
 
 private data class NavTab(
@@ -139,7 +135,6 @@ class MainActivity : AppCompatActivity() {
         dynamicColor = prefs.dynamicColor,
         uiScale = prefs.uiScale,
         textScale = prefs.textScale,
-        arabicFace = prefs.fontChoice == "plex",
       ) {
         if (isMosqueTvMode) {
           MosqueTvScreen(
@@ -211,7 +206,7 @@ private fun NoorMainApp(
   val isDetectingLocation by viewModel.isDetectingLocation.collectAsStateWithLifecycle()
   val audioState by NoorAudioController.state.collectAsStateWithLifecycle()
   val glass = LocalNoorGlass.current
-  val context = androidx.compose.ui.platform.LocalContext.current
+  val context = LocalContext.current
 
   LaunchedEffect(statusMessage) {
     if (statusMessage != null) {
@@ -248,17 +243,19 @@ private fun NoorMainApp(
                     onClick = {
                       if (tab.route == NoorRoutes.SETTINGS) {
                         onOpenSettings()
-                      } else navController.navigate(tab.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
+                      } else {
+                        navController.navigate(tab.route) {
+                          popUpTo(navController.graph.startDestinationId) { saveState = true }
+                          launchSingleTop = true
+                          restoreState = true
+                        }
                       }
                     },
                     icon = {
                       SpinIcon(selected = selected) {
                         Icon(
-                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = stringResource(tab.labelRes),
+                          imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                          contentDescription = stringResource(tab.labelRes),
                         )
                       }
                     },
@@ -284,17 +281,19 @@ private fun NoorMainApp(
                   onClick = {
                     if (tab.route == NoorRoutes.SETTINGS) {
                       onOpenSettings()
-                    } else navController.navigate(tab.route) {
-                      popUpTo(navController.graph.startDestinationId) { saveState = true }
-                      launchSingleTop = true
-                      restoreState = true
+                    } else {
+                      navController.navigate(tab.route) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                      }
                     }
                   },
                   icon = {
                     SpinIcon(selected = selected) {
                       Icon(
-                      imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                      contentDescription = stringResource(tab.labelRes),
+                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                        contentDescription = stringResource(tab.labelRes),
                       )
                     }
                   },
@@ -389,3 +388,4 @@ private fun NoorMainApp(
     }
   }
 }
+
