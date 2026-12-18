@@ -1,11 +1,11 @@
 /*
- * Vendored from Kyant0/backdrop v2.0.0 (io.github.kyant0:backdrop)
- * https://github.com/Kyant0/backdrop — Copyright 2025 Kyant0, Apache License 2.0
+- Vendored from Kyant0/backdrop v2.0.0 (io.github.kyant0:backdrop)
+- https://github.com/Kyant0/backdrop — Copyright 2025 Kyant0, Apache License 2.0
  *
- * Vendored so the library ships as source with this app (binary AARs compiled
- * against older Compose broke at runtime) and to add a backdrop resolution
- * scale for cheaper effect rendering. KMP expect/actual declarations were
- * merged into this single Android source set. Package renamed accordingly.
+- Vendored so the library ships as source with this app (binary AARs compiled
+- against older Compose broke at runtime) and to add a backdrop resolution
+- scale for cheaper effect rendering. KMP expect/actual declarations were
+- merged into this single Android source set. Package renamed accordingly.
  */
 package com.s1lverarch.noor.ui.glass.backdrop.internal
 
@@ -51,8 +51,8 @@ internal class InverseLayerScope : GraphicsLayerScope {
     override var shape: Shape = RectangleShape
     override var clip: Boolean = false
     override var renderEffect: RenderEffect? = null
-    override var blendMode: BlendMode = BlendMode.SrcOver
-    override var colorFilter: ColorFilter? = null
+    var blendMode: BlendMode = BlendMode.SrcOver
+    var colorFilter: ColorFilter? = null
     override var compositingStrategy: CompositingStrategy = CompositingStrategy.Auto
 
     private var matrix: Matrix? = null
