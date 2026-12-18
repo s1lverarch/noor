@@ -13,7 +13,6 @@
     <a href="https://github.com/s1lverarch/noor/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-9333ea?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI: GitHub Actions" /></a>
     <img src="https://img.shields.io/badge/JDK-17-c4a7e7?style=for-the-badge&logo=openjdk&logoColor=141318" alt="JDK 17" />
     <a href="https://github.com/s1lverarch/noor/stargazers"><img src="https://img.shields.io/github/stars/s1lverarch/noor?style=for-the-badge&color=f865ff&labelColor=141318" alt="GitHub Stars" /></a>
-    <a href="https://github.com/s1lverarch/noor/releases"><img src="https://img.shields.io/github/v/release/s1lverarch/noor?style=for-the-badge&color=c4a7e7&labelColor=141318" alt="Latest Release" /></a>
   </p>
 
   <p>
@@ -30,7 +29,6 @@
 
 ## 📸 Screenshots
 
-> *Add your screenshots inside `docs/screenshots/` and they will render automatically in this grid.*
 
 <div align="center">
   <table>
