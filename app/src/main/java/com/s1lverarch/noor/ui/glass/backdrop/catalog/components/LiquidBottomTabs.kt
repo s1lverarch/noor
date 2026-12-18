@@ -1,19 +1,19 @@
 /*
- * Vendored from Kyant0/AndroidLiquidGlass (kmp branch)
- * https://github.com/Kyant0/AndroidLiquidGlass — Copyright 2025 Kyant0, Apache License 2.0
- * app/src/commonMain/kotlin/com/kyant/backdrop/catalog/components/LiquidBottomTabs.kt
+- Vendored from Kyant0/AndroidLiquidGlass (kmp branch)
+- https://github.com/Kyant0/AndroidLiquidGlass — Copyright 2025 Kyant0, Apache License 2.0
+- app/src/commonMain/kotlin/com/kyant/backdrop/catalog/components/LiquidBottomTabs.kt
  *
- * Not published as a library — ported straight from the catalog demo app that
- * showcases Kyant0/backdrop, source-only. Package renamed, imports repointed at
- * this app's vendored com.s1lverarch.noor.ui.glass.backdrop, and
- * com.kyant.shapes.Capsule swapped for RoundedCornerShape(percent = 50) (the
- * lens effect only supports CornerBasedShape here — see GlassEffect.kt).
+- Not published as a library — ported straight from the catalog demo app that
+- showcases Kyant0/backdrop, source-only. Package renamed, imports repointed at
+- this app's vendored com.s1lverarch.noor.ui.glass.backdrop, and
+- com.kyant.shapes.Capsule swapped for RoundedCornerShape(percent = 50) (the
+- lens effect only supports CornerBasedShape here — see GlassEffect.kt).
  *
- * Used directly by SearchScreen's Explore/Suggestions/Album pill selector.
- * This app's own FloatingTabBar/FloatingSideBar (selection puck sync between
- * phone bar and tablet sidebar, InteractiveHighlight, GlassEffectConfig-driven,
- * shared-element transitions, search-tab morphing) still handles primary nav —
- * this component is for smaller in-screen segmented pills.
+- Used directly by SearchScreen's Explore/Suggestions/Album pill selector.
+- This app's own FloatingTabBar/FloatingSideBar (selection puck sync between
+- phone bar and tablet sidebar, InteractiveHighlight, GlassEffectConfig-driven,
+- shared-element transitions, search-tab morphing) still handles primary nav —
+- this component is for smaller in-screen segmented pills.
  */
 package com.s1lverarch.noor.ui.glass.backdrop.catalog.components
 
@@ -44,7 +44,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -81,16 +80,7 @@ fun LiquidBottomTabs(
     backdrop: Backdrop,
     tabsCount: Int,
     modifier: Modifier = Modifier,
-    // Nav-bar pill defaults; pass a caller color/height to blend into a
-    // specific screen (e.g. that screen's own hero tint) instead.
     containerColor: Color? = null,
-    /**
-     * LOCAL CHANGE: the colour the selected tab is drawn in.
-     *
-     * Upstream picks a system blue. This app has one accent — the colour the
-     * cover gave the theme — and a bar that keeps its own says the app is two
-     * things. Null keeps upstream's.
-     */
     accentColor: Color? = null,
     height: Dp = 64.dp,
     content: @Composable RowScope.() -> Unit
@@ -142,7 +132,7 @@ fun LiquidBottomTabs(
                 pressedScale = 78f / 56f,
                 onDragStarted = {},
                 onDragStopped = {
-                    val targetIndex = targetValue.fastRoundToInt().fastCoerceIn(0, tabsCount - 1)
+                    val targetIndex = targetValue.fastRoundToInt().coerceIn(0, tabsCount - 1)
                     currentIndex = targetIndex
                     animateToValue(targetIndex.toFloat())
                     animationScope.launch {
@@ -254,8 +244,7 @@ fun LiquidBottomTabs(
                     .then(interactiveHighlight.modifier)
                     .height(innerHeight)
                     .fillMaxWidth()
-                    .padding(horizontal = 4f.dp)
-                    .graphicsLayer(colorFilter = ColorFilter.tint(resolvedAccentColor)),
+                    .padding(horizontal = 4f.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 content = content
             )
