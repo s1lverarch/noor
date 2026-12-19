@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Noor</string>
     <string name="widget_daily_verse_name">Noor | Daily Verse</string>
@@ -20,7 +21,7 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
-    <string name="prayer_jumuah">Jumu\'ah</string>
+    <string name="prayer_jumuah">Jumu&apos;ah</string>
 
     <!-- Prayer Screen -->
     <string name="next_prayer">Next Prayer</string>
@@ -60,7 +61,7 @@
     <string name="tap_to_count">Tap to Count</string>
     <string name="reset_counter">Reset</string>
     <string name="target_label">Target</string>
-    <string name="total_dhikr">Today\'s Total: %1$d</string>
+    <string name="total_dhikr">Today&apos;s Total: %1$d</string>
     <string name="cycle_completed">Cycle Completed!</string>
 
     <!-- Live TV Screen -->
@@ -88,5 +89,5 @@
     <string name="android_auto_ready">Android Auto &amp; Mosque TV Ready</string>
     <string name="mosque_name_label">Mosque Display Name</string>
     <string name="widget_hijri_name">Noor | Hijri Calendar</string>
-    <string name="widget_hijri_desc">Today&apos;s Hijri date and the next Islamic event</string>
+    <string name="widget_hijri_desc">Hijri date and the next Islamic event</string>
 </resources>
