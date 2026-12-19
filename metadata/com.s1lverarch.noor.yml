@@ -1,0 +1,30 @@
+Categories:
+  - Reading
+License: GPL-3.0-only
+AuthorName: SilverArch
+SourceCode: https://github.com/s1lverarch/noor
+IssueTracker: https://github.com/s1lverarch/noor/issues
+Changelog: https://github.com/s1lverarch/noor/releases
+AutoName: Noor
+Summary: Prayer times, Quran, Qibla, Tasbih and Athkar
+Description: |
+    Noor is a privacy-first, ad-free Muslim prayer app. It shows prayer times,
+    a Quran reader with recitations, a Qibla compass, a Tasbih counter, Athkar,
+    Saudi Quran and Sunnah live streams, a Mosque TV mode and a daily verse widget.
+    It contains no Google services, no trackers and no ads.
+
+RepoType: git
+Repo: https://github.com/s1lverarch/noor.git
+
+Builds:
+  - versionName: 1.13.11
+    versionCode: 11311
+    commit: v1.13.11
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.13.11
+CurrentVersionCode: 11311

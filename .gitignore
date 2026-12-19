@@ -1,0 +1,14 @@
+# Build output
+build/
+.gradle/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+
+# Machine-specific and secret files (never commit)
+local.properties
+.env
+*.jks
+*.keystore
+debug.keystore

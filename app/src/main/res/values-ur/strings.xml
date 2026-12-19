@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">نور</string>
+    <string name="widget_daily_verse_name">روزانہ آیت - نور</string>
+    <string name="widget_daily_verse_desc">روزانہ قرآنی آیت اور اگلی نماز کا وقت</string>
+
+    <string name="nav_prayer">نماز</string>
+    <string name="nav_quran">قرآن</string>
+    <string name="nav_qibla">قبلہ</string>
+    <string name="nav_tasbih">تسبیح</string>
+    <string name="nav_live">براہ راست</string>
+
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">طلوع</string>
+    <string name="prayer_dhuhr">ظہر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="prayer_jumuah">جمعہ</string>
+
+    <string name="next_prayer">اگلی نماز</string>
+    <string name="in_countdown">%1$s باقی</string>
+    <string name="iqamah_in">اقامت +%1$d منٹ</string>
+    <string name="detect_location">جی پی ایس</string>
+    <string name="select_city">شہر منتخب کریں</string>
+    <string name="mosque_tv_mode">مسجد ٹی وی موڈ</string>
+    <string name="settings_title">ترتیبات</string>
+    <string name="adhan_notifications">اذان کی اطلاعات</string>
+    <string name="daily_verse_title">آج کی آیت</string>
+    <string name="ad_free_badge">100% مفت • بغیر اشتہارات</string>
+
+    <string name="quran_title">قرآن مجید</string>
+    <string name="search_surah">سورہ یا نمبر تلاش کریں…</string>
+    <string name="ayahs_count">%1$d آیات</string>
+    <string name="meccan">مکی</string>
+    <string name="medinan">مدنی</string>
+    <string name="reciter_label">قاری</string>
+    <string name="translation_label">ترجمہ</string>
+    <string name="play_surah">سورہ MP3 چلائیں</string>
+    <string name="pause_audio">روکیں</string>
+    <string name="bookmarks_filter">نشانیاں</string>
+    <string name="show_translation">ترجمہ دکھائیں</string>
+
+    <string name="qibla_title">قبلہ نما</string>
+    <string name="qibla_bearing">شمال سے %1$d°</string>
+    <string name="distance_to_makkah">کعبہ کا فاصلہ %1$d کلومیٹر</string>
+    <string name="qibla_aligned">قبلہ کی سمت درست ہے</string>
+    <string name="calibrate_compass">کمپاس سیٹ کرنے کے لیے فون کو 8 کی شکل میں گھمائیں</string>
+    <string name="sensor_unavailable">کمپاس سینسر دستیاب نہیں — درست سمت دکھائی جا رہی ہے</string>
+
+    <string name="tasbih_title">ڈیجیٹل تسبیح</string>
+    <string name="tap_to_count">گنتی کے لیے دبائیں</string>
+    <string name="reset_counter">ری سیٹ</string>
+    <string name="target_label">ہدف</string>
+    <string name="total_dhikr">آج کا کل ذکر: %1$d</string>
+    <string name="cycle_completed">دور مکمل ہو گیا!</string>
+
+    <string name="live_title">حرمین لائیو</string>
+    <string name="saudi_quran_tv">سعودی قرآن ٹی وی — مکہ</string>
+    <string name="saudi_sunnah_tv">سعودی سنہ ٹی وی — مدینہ</string>
+    <string name="live_badge">لائیو</string>
+    <string name="watch_hls">ایپ میں دیکھیں</string>
+    <string name="watch_youtube_embed">یوٹیوب لائیو</string>
+    <string name="open_youtube_app">یوٹیوب میں کھولیں</string>
+
+    <string name="mosque_mode_exit">ٹی وی موڈ بند کریں</string>
+    <string name="adhan_header">اذان</string>
+    <string name="iqamah_header">اقامت</string>
+
+    <string name="language_label">ایپ اور ترجمے کی زبان</string>
+    <string name="calculation_method">حساب کا طریقہ</string>
+    <string name="madhab_label">عصر کا فقہی طریقہ</string>
+    <string name="adhan_sound_label">اذان کی آواز</string>
+    <string name="reminder_offset_label">اذان سے پہلے یاددہانی</string>
+    <string name="liquid_glass_theme">لیکوڈ گلاس اور Material You</string>
+    <string name="test_adhan_notif">اذان نوٹیفکیشن ٹیسٹ کریں</string>
+    <string name="android_auto_ready">اینڈرائیڈ آٹو اور مسجد ٹی وی کے لیے تیار</string>
+    <string name="mosque_name_label">مسجد کا نام</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="nav_athkar">اذکار اور تسبیح</string>
+    <string name="nav_more">مزید</string>
+</resources>
