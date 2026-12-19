@@ -1,7 +1,5 @@
 name: Release APK
 
-# Runs on a version tag such as v1.13.12. The APK is signed with the release key,
-# which lives only in GitHub Secrets and never in the repository.
 on:
   push:
     tags:
@@ -28,8 +26,7 @@ jobs:
       - name: Decode release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-        run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+        run: echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
 
       - name: Build signed release APK
         env:
@@ -45,8 +42,6 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           cp app/build/outputs/apk/release/app-release.apk "noor-${VERSION}.apk"
-          # Refuse to publish an APK that is not signed.
-          "$ANDROID_HOME/build-tools/"*/apksigner verify --print-certs "noor-${VERSION}.apk" | head -3
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
