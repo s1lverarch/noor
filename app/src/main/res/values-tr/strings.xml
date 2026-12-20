@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Noor</string>
     <string name="widget_daily_verse_name">Noor Günlük Ayet</string>
@@ -42,7 +43,7 @@
 
     <string name="qibla_title">Kıble Pusulası</string>
     <string name="qibla_bearing">Kuzeyden %1$d°</string>
-    <string name="distance_to_makkah">Kabe\'ye %1$d km</string>
+    <string name="distance_to_makkah">Kabe&apos;ye %1$d km</string>
     <string name="qibla_aligned">Kıbleye Hizalandı</string>
     <string name="calibrate_compass">Kalibrasyon için telefonu 8 şeklinde çevirin</string>
     <string name="sensor_unavailable">Pusula sensörü yok — gerçek yön gösteriliyor</string>
@@ -60,7 +61,7 @@
     <string name="live_badge">CANLI</string>
     <string name="watch_hls">Uygulama İçi Yayın</string>
     <string name="watch_youtube_embed">YouTube Canlı</string>
-    <string name="open_youtube_app">YouTube\'da Aç</string>
+    <string name="open_youtube_app">YouTube&apos;da Aç</string>
 
     <string name="mosque_mode_exit">TV Modundan Çık</string>
     <string name="adhan_header">Ezan</string>

@@ -1,7 +1,8 @@
 package com.s1lverarch.noor
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.s1lverarch.noor.ui.components.NoorSplash
 import com.s1lverarch.noor.ui.theme.Ink
 import com.s1lverarch.noor.ui.glass.SquareBottomBar
@@ -59,7 +60,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color

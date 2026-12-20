@@ -1,7 +1,6 @@
 package com.s1lverarch.noor.ui.components
 
 import com.s1lverarch.noor.R
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource

@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Noor</string>
     <string name="widget_daily_verse_name">Verset du jour Noor</string>
@@ -15,7 +16,7 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Icha</string>
-    <string name="prayer_jumuah">Joumou\'a</string>
+    <string name="prayer_jumuah">Joumou&apos;a</string>
 
     <string name="next_prayer">Prochaine prière</string>
     <string name="in_countdown">dans %1$s</string>
@@ -66,13 +67,13 @@
     <string name="adhan_header">Adhan</string>
     <string name="iqamah_header">Iqamah</string>
 
-    <string name="language_label">Langue de l\'app et traduction</string>
+    <string name="language_label">Langue de l&apos;app et traduction</string>
     <string name="calculation_method">Méthode de calcul</string>
     <string name="madhab_label">École juridique (Asr)</string>
-    <string name="adhan_sound_label">Son de l\'Adhan</string>
-    <string name="reminder_offset_label">Rappel avant l\'Adhan</string>
+    <string name="adhan_sound_label">Son de l&apos;Adhan</string>
+    <string name="reminder_offset_label">Rappel avant l&apos;Adhan</string>
     <string name="liquid_glass_theme">Verre Liquide &amp; Material You</string>
-    <string name="test_adhan_notif">Tester l\'alerte Adhan</string>
+    <string name="test_adhan_notif">Tester l&apos;alerte Adhan</string>
     <string name="android_auto_ready">Compatible Android Auto &amp; TV Mosquée</string>
     <string name="mosque_name_label">Nom de la mosquée</string>
     <string name="nav_settings">Réglages</string>

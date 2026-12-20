@@ -18,7 +18,6 @@ import com.s1lverarch.noor.ui.glass.backdrop.effects.lens
 import com.s1lverarch.noor.ui.glass.backdrop.effects.vibrancy
 import com.s1lverarch.noor.ui.glass.backdrop.highlight.Highlight
 import com.s1lverarch.noor.ui.glass.backdrop.shadow.Shadow
-import com.s1lverarch.noor.ui.glass.floatingtabbar.gooey
 import com.s1lverarch.noor.ui.glass.shapes.ContinuousCapsule
 
 /**
@@ -58,10 +57,6 @@ fun GlassWarmUp(backdrop: com.s1lverarch.noor.ui.glass.backdrop.Backdrop) {
         Modifier
             .size(1.dp)
             .graphicsLayer { alpha = 0.01f }
-            // The fold's own effect, around the pane rather than on it: that is
-            // where it sits in the bar, and a shader is compiled for the way it
-            // is used.
-            .gooey { 6f }
             .drawBackdrop(
                 backdrop = backdrop,
                 shape = { ContinuousCapsule() },

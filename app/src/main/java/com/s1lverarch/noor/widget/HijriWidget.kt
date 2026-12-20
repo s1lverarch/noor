@@ -14,8 +14,8 @@ import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.provideContent
-import androidx.glance.appwidget.layout.Column
-import androidx.glance.appwidget.layout.Text
+import androidx.glance.layout.Column
+import androidx.glance.text.Text
 import androidx.glance.background
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
