@@ -1,6 +1,7 @@
 package com.s1lverarch.noor
 
-import androidx.compose.runtime.rememberSaveable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Alignment
 import com.s1lverarch.noor.ui.components.NoorSplash
 import com.s1lverarch.noor.ui.theme.Ink
 import com.s1lverarch.noor.ui.glass.SquareBottomBar
