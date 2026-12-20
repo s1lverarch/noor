@@ -1,5 +1,6 @@
 <div align="center">
-  <img src="docs/noor.png" width="100%" alt="Noor" />
+  <img src="docs/noor.png" width="10%" alt="Noor" />
+  <p><strong>Noor</strong></p>
 
   <p><strong>A private, ad-free, free and open-source (FOSS) Muslim prayer app for Android.</strong></p>
 
