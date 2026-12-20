@@ -298,12 +298,12 @@ fun SettingsSheet(
       Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Image(
           painter = painterResource(id = R.drawable.avatar_silverarch),
-          contentDescription = "s1lverarch",
+          contentDescription = "Silvercore",
           modifier = Modifier.size(84.dp).clip(CircleShape),
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Text("s1lverarch", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text("SilverArch Project", style = MaterialTheme.typography.bodySmall)
+        Text("Silvercore", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text("SilverArch Linux Project", style = MaterialTheme.typography.bodySmall)
         Text("Version $currentVersion", style = MaterialTheme.typography.bodySmall)
         Spacer(modifier = Modifier.height(12.dp))
         if (UpdateInstaller.isInstalledFromFdroid(context)) {
