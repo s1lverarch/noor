@@ -43,7 +43,7 @@
 
     <string name="qibla_title">Kompas Kiblat</string>
     <string name="qibla_bearing">%1$d° dari Utara</string>
-    <string name="distance_to_makkah">%1$d km ke Ka&apos;bah</string>
+    <string name="distance_to_makkah">%1$d km ke Kabah</string>
     <string name="qibla_aligned">Sejajar dengan Kiblat</string>
     <string name="calibrate_compass">Gerakkan ponsel membentuk angka 8 untuk kalibrasi</string>
     <string name="sensor_unavailable">Sensor kompas tidak tersedia — arah sejati ditampilkan</string>
