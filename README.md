@@ -10,7 +10,6 @@
     <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-8839ef?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose" />
     <img src="https://img.shields.io/badge/JDK-17-c26bff?style=for-the-badge&logo=openjdk&logoColor=white" alt="JDK 17" />
     <a href="https://github.com/s1lverarch/noor/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-8839ef?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI" /></a>
-    <a href="https://github.com/s1lverarch/noor/releases"><img src="https://img.shields.io/badge/Version%201.13.11?labelColor=%23b30000&color=%23000000&style=for-the-badge" alt="Version 1.13.11" /></a>
     <img src="https://img.shields.io/badge/Google-free-f865ff?style=for-the-badge&logo=android&logoColor=white" alt="No Google services" />
     <img src="https://img.shields.io/badge/Ads-none-8839ef?style=for-the-badge" alt="No ads" />
   </p>
