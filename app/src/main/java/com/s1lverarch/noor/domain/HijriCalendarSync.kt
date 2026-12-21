@@ -19,6 +19,8 @@ data class CalendarFeedEvent(
 
 object HijriCalendarSync {
 
+    private val unfoldRegex = Regex("\r?\n[ \t]")
+
     suspend fun fetchIcsEvents(
         rawUrl: String,
         sourceLabel: String = "Calendar",
@@ -48,16 +50,7 @@ object HijriCalendarSync {
         }
 
     internal fun parseIcs(icsText: String, sourceLabel: String): List<CalendarFeedEvent> {
-        val unfolded = icsText
-            .replace("
- ", "")
-            .replace("
-	", "")
-            .replace("
- ", "")
-            .replace("
-	", "")
-
+        val unfolded = unfoldRegex.replace(icsText, "")
         val blocks = unfolded.split("BEGIN:VEVENT").drop(1)
         val today = LocalDate.now()
         val events = mutableListOf<CalendarFeedEvent>()
@@ -103,13 +96,15 @@ object HijriCalendarSync {
         }.getOrNull()
     }
 
-    private fun unescapeIcs(value: String): String =
-        value
-            .replace("\n", " ")
-            .replace("\N", " ")
-            .replace("\,", ",")
-            .replace("\;", ";")
-            .replace("\\", "\")
+    private fun unescapeIcs(value: String): String {
+        val backslash = '\\'
+        return value
+            .replace("$backslash" + "n", " ")
+            .replace("$backslash" + "N", " ")
+            .replace("$backslash,", ",")
+            .replace("$backslash;", ";")
+            .replace("$backslash$backslash", backslash.toString())
+    }
 
     fun daysFromToday(date: LocalDate): Long = ChronoUnit.DAYS.between(LocalDate.now(), date)
 }
