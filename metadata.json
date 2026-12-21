@@ -1,0 +1,5 @@
+{
+  "name": "Noor",
+  "description": "FOSS Muslim prayer times, Quran reader & MP3, Qibla compass, Tasbih, Athkar, Saudi Quran & Sunnah live streams, Mosque TV mode, Android Auto, and daily verse widget.",
+  "requestFramePermissions": ["Notifications"]
+}
