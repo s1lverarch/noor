@@ -114,7 +114,7 @@ private data class NavTab(
 private val noorTabs =
   listOf(
     NavTab(NoorRoutes.PRAYER, R.string.nav_prayer, Icons.Filled.AccessTimeFilled, Icons.Outlined.AccessTime, "nav_prayer"),
-    NavTab(NoorRoutes.QURAN, R.string.nav_quran, Icons.Filled.MenuBook, Icons.Outlined.MenuBook, "nav_quran"),
+    NavTab(NoorRoutes.QURAN, R.string.nav_quran, Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook, "nav_quran"),
     NavTab(NoorRoutes.TASBIH, R.string.nav_athkar, Icons.Filled.AutoAwesome, Icons.Outlined.AutoAwesome, "nav_athkar"),
     NavTab(NoorRoutes.MORE, R.string.nav_more, Icons.Filled.MoreHoriz, Icons.Outlined.MoreHoriz, "nav_more"),
     NavTab(NoorRoutes.SETTINGS, R.string.nav_settings, Icons.Filled.Settings, Icons.Outlined.Settings, "nav_settings"),
