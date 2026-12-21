@@ -67,7 +67,7 @@ fun GlassHijriCalendarCard(
     val noorGlass = LocalNoorGlass.current
     val scope = rememberCoroutineScope()
 
-    val todayHijri = remember { HijriDate.from(LocalDate.now()) }
+    val todayHijri = remember { HijrahDate.from(LocalDate.now()) }
     var yearOffset by remember { mutableIntStateOf(0) }
     var monthOffset by remember { mutableIntStateOf(0) }
 
@@ -232,7 +232,6 @@ fun GlassHijriCalendarCard(
         val totalCells = leadingBlanks + lengthOfMonth
         val rows = (totalCells + 6) / 7
         val currentMonthEvents = remember(targetHijri) {
-            val y = targetHijri.get(ChronoField.YEAR_OF_ERA)
             val m = targetHijri.get(ChronoField.MONTH_OF_YEAR)
             HijriCalendar.events.filter { it.month == m }.map { it.day }.toSet()
         }
