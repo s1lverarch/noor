@@ -39,12 +39,14 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center"><b>🕌 Prayer (dark)</b><br/><img src="docs/screenshots/prayer-dark.png" width="220" alt="Prayer, dark mode" /></td>
-      <td align="center"><b>☀️ Prayer (light)</b><br/><img src="docs/screenshots/prayer-light.png" width="220" alt="Prayer, light mode" /></td>
+      <td align="center"><b>🕌 Prayer (dark)</b><br/><img src="docs/screenshots/prayer_dark.png" width="220" alt="Prayer, dark mode" /></td>
+      <td align="center"><b>☀️ Prayer (light)</b><br/><img src="docs/screenshots/prayer_light.png" width="220" alt="Prayer, light mode" /></td>
       <td align="center"><b>📖 Quran</b><br/><img src="docs/screenshots/quran.png" width="220" alt="Quran reader" /></td>
-      <td align="center"><b>➕ More</b><br/><img src="docs/screenshots/more.png" width="220" alt="More tab" /></td>
+      <table>
+    <tr>
+     <td align="center"><b>➕ More</b><br/><img src="docs/screenshots/more.png" width="220" alt="More tab" /></td>
       <td align="center"><b>⚙️ Settings</b><br/><img src="docs/screenshots/settings.png" width="220" alt="Settings" /></td>
-      <td align="center"><b>🧩 Widgets</b><br/><img src="docs/screenshots/widgets.png" width="220" alt="Home screen widgets" /></td>
+      <td align="center"><b>🧩 Widgets</b><br/><img src="docs/screenshots/widegts.png" width="220" alt="Home screen widgets" /></td>
     </tr>
   </table>
 </div>
