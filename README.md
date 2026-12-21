@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="docs/noor-header.png" width="100%" alt="Noor" />
+ <img width="64" height="64" alt="img_noor_icon_fg" src="https://github.com/user-attachments/assets/53b5ede6-76e8-444c-9c7c-7c2a28a711f9" />
 
   <p><strong>A private, ad-free, free and open-source (FOSS) Muslim prayer app for Android.</strong></p>
 
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-8839ef?style=for-the-badge&logo=gnu&logoColor=white&color=8839ef" alt="License: GPLv3" /></a>
-    <img src="https://img.shields.io/badge/Platform-Android%208%2B-f865ff?style=for-the-badge&logo=android&logoColor=white&color=f865ff" alt="Android 8+" />
+    <img src="https://img.shields.io/badge/Platform-Android%208%2B-f865ff?style=for-the-badge&logo=android&logoColor=white&color=f865ff" alt="Android 6+" />
     <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-8839ef?style=for-the-badge&logo=kotlin&logoColor=white&color=8839ef" alt="Kotlin and Jetpack Compose" />
     <img src="https://img.shields.io/badge/JDK-17-c26bff?style=for-the-badge&logo=openjdk&logoColor=white&color=c26bff" alt="JDK 17" />
     <a href="https://github.com/s1lverarch/noor/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-8839ef?style=for-the-badge&logo=githubactions&logoColor=white&color=8839ef" alt="CI" /></a>
@@ -149,6 +149,10 @@ Issues and pull requests are welcome. Because Noor is FOSS, please don't add pro
 
 Noor is made by **Silvercore**, part of the **SilverArch Linux Project**.
 
+
 ## 📜 License
 
 Noor is free and open-source software under the **GNU General Public License v3.0**. You may use, study, share, and modify it. Any copy you distribute must also be released under GPLv3 with its source code. See [LICENSE](LICENSE).
+
+---
+  <img width="1500" height="400" alt="template" src="https://github.com/user-attachments/assets/2873e05f-50ae-42e0-869b-89c4b0d148c0" />
