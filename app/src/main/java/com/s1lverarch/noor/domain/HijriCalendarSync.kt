@@ -82,7 +82,6 @@ object HijriCalendarSync {
                     }
                 }
             }
-
             if (summary != null && dtStart != null && !dtStart.isBefore(today.minusDays(1))) {
                 events += CalendarFeedEvent(title = summary, date = dtStart, source = sourceLabel)
             }
