@@ -18,6 +18,7 @@ data class CalendarFeedEvent(
 )
 
 object HijriCalendarSync {
+
     suspend fun fetchIcsEvents(
         rawUrl: String,
         sourceLabel: String = "Calendar",
@@ -48,10 +49,14 @@ object HijriCalendarSync {
 
     internal fun parseIcs(icsText: String, sourceLabel: String): List<CalendarFeedEvent> {
         val unfolded = icsText
-            .replace("\r\n ", "")
-            .replace("\r\n\t", "")
-            .replace("\n ", "")
-            .replace("\n\t", "")
+            .replace("
+ ", "")
+            .replace("
+	", "")
+            .replace("
+ ", "")
+            .replace("
+	", "")
 
         val blocks = unfolded.split("BEGIN:VEVENT").drop(1)
         val today = LocalDate.now()
@@ -61,20 +66,23 @@ object HijriCalendarSync {
             val endIdx = block.indexOf("END:VEVENT")
             val slice = if (endIdx >= 0) block.substring(0, endIdx) else block
             val lines = slice.lines()
+
             var summary: String? = null
             var dtStart: LocalDate? = null
+
             for (line in lines) {
                 when {
                     line.startsWith("SUMMARY") -> {
-                        val idx = line.indexOf(\x27:\x27)
+                        val idx = line.indexOf(':')
                         if (idx >= 0) summary = unescapeIcs(line.substring(idx + 1).trim())
                     }
                     line.startsWith("DTSTART") -> {
-                        val idx = line.indexOf(\x27:\x27)
+                        val idx = line.indexOf(':')
                         if (idx >= 0) dtStart = parseIcsDate(line.substring(idx + 1).trim())
                     }
                 }
             }
+
             if (summary != null && dtStart != null && !dtStart.isBefore(today.minusDays(1))) {
                 events += CalendarFeedEvent(title = summary, date = dtStart, source = sourceLabel)
             }
@@ -83,12 +91,12 @@ object HijriCalendarSync {
     }
 
     private fun parseIcsDate(raw: String): LocalDate? {
-        val clean = raw.substringBefore(\x27Z\x27)
+        val clean = raw.substringBefore('Z')
         return runCatching {
             when {
                 clean.length == 8 -> LocalDate.parse(clean, DateTimeFormatter.BASIC_ISO_DATE)
-                clean.contains(\x27T\x27) && clean.length >= 15 -> {
-                    val dt = LocalDateTime.parse(clean.take(15), DateTimeFormatter.ofPattern("yyyyMMdd\x27T\x27HHmmss"))
+                clean.contains('T') && clean.length >= 15 -> {
+                    val dt = LocalDateTime.parse(clean.take(15), DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss"))
                     dt.atZone(ZoneId.systemDefault()).toLocalDate()
                 }
                 else -> OffsetDateTime.parse(raw).toLocalDate()
@@ -98,11 +106,11 @@ object HijriCalendarSync {
 
     private fun unescapeIcs(value: String): String =
         value
-            .replace("\\n", " ")
-            .replace("\\N", " ")
-            .replace("\\,", ",")
-            .replace("\\;", ";")
-            .replace("\\\\", "\\")
+            .replace("\n", " ")
+            .replace("\N", " ")
+            .replace("\,", ",")
+            .replace("\;", ";")
+            .replace("\\", "\")
 
     fun daysFromToday(date: LocalDate): Long = ChronoUnit.DAYS.between(LocalDate.now(), date)
 }
