@@ -88,7 +88,6 @@ import com.s1lverarch.noor.ui.screens.MosqueTvScreen
 import com.s1lverarch.noor.ui.screens.PrayerHomeScreen
 import com.s1lverarch.noor.ui.screens.QiblaScreen
 import com.s1lverarch.noor.ui.screens.QuranScreen
-import com.s1lverarch.noor.ui.screens.SettingsSheet
 import com.s1lverarch.noor.ui.screens.TasbihScreen
 import com.s1lverarch.noor.ui.theme.LocalNoorGlass
 import com.s1lverarch.noor.ui.theme.NoorTheme
@@ -172,7 +171,6 @@ class MainActivity : AppCompatActivity() {
       val audioState by NoorAudioController.state.collectAsStateWithLifecycle()
 
       var isMosqueTvMode by rememberSaveable { mutableStateOf(isTelevision) }
-      val showSettings = false // old swipe-up sheet retired; Settings is a tab
 
       NoorTheme(
         themeMode = prefs.themeMode,
@@ -211,25 +209,6 @@ class MainActivity : AppCompatActivity() {
           )
         }
 
-        if (showSettings) {
-          SettingsSheet(
-            prefs = prefs,
-            onDismiss = { showSettings = false },
-            onSelectLanguage = viewModel::setLanguage,
-            onSelectMethod = viewModel::setCalculationMethod,
-            onSelectMadhab = viewModel::setMadhab,
-            onSelectAdhanSound = viewModel::setAdhanSound,
-            onSelectReminderOffset = viewModel::setReminderOffset,
-            onSetIqamahOffset = viewModel::setIqamahOffset,
-            onSetMosqueName = viewModel::setMosqueName,
-            onSetThemeMode = viewModel::setThemeMode,
-            onSetDynamicColor = viewModel::setDynamicColor,
-            onSetUiScale = viewModel::setUiScale,
-            onSetTextScale = viewModel::setTextScale,
-            onSetFontChoice = viewModel::setFontChoice,
-            onTestAdhan = { viewModel.testAdhanNotification(this@MainActivity) },
-          )
-        }
       }
     }
   }
