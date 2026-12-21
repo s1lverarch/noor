@@ -49,7 +49,6 @@
       <td align="center"><b>➕ More</b><br/><img src="docs/screenshots/more.png" width="220" alt="More tab" /></td>
     </tr>
     <tr>
-      <td align="center"><b>📺 Mosque TV</b><br/><img src="docs/screenshots/mosque-tv.png" width="220" alt="Mosque TV mode" /></td>
       <td align="center"><b>⚙️ Settings</b><br/><img src="docs/screenshots/settings.png" width="220" alt="Settings" /></td>
       <td align="center"><b>🧩 Widgets</b><br/><img src="docs/screenshots/widgets.png" width="220" alt="Home screen widgets" /></td>
     </tr>
