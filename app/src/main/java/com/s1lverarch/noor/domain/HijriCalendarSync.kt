@@ -1,8 +1,3 @@
-/*
- * Noor — FOSS Muslim prayer app. GPL-3.0.
- * Hijri calendar engine: local Umm al-Qura (java.time) + optional ICS feed sync
- * (Google Calendar secret ICS, Proton Calendar share link, or custom CalDAV/ICS URL).
- */
 package com.s1lverarch.noor.domain
 
 import kotlinx.coroutines.Dispatchers
@@ -23,11 +18,6 @@ data class CalendarFeedEvent(
 )
 
 object HijriCalendarSync {
-
-    /**
-     * Fetches and parses an iCalendar (.ics) feed (e.g. Google Calendar private ICS URL,
-     * Proton Calendar public/shared ICS URL, or any CalDAV export).
-     */
     suspend fun fetchIcsEvents(
         rawUrl: String,
         sourceLabel: String = "Calendar",
@@ -49,24 +39,19 @@ object HijriCalendarSync {
         }
     }
 
-    internal fun normalizeCalendarUrl(url: String): String {
-        return when {
+    internal fun normalizeCalendarUrl(url: String): String =
+        when {
             url.startsWith("webcal://") -> "https://" + url.removePrefix("webcal://")
             url.startsWith("webcals://") -> "https://" + url.removePrefix("webcals://")
             else -> url
         }
-    }
 
     internal fun parseIcs(icsText: String, sourceLabel: String): List<CalendarFeedEvent> {
         val unfolded = icsText
-            .replace("
- ", "")
-            .replace("
-	", "")
-            .replace("
- ", "")
-            .replace("
-	", "")
+            .replace("\r\n ", "")
+            .replace("\r\n\t", "")
+            .replace("\n ", "")
+            .replace("\n\t", "")
 
         val blocks = unfolded.split("BEGIN:VEVENT").drop(1)
         val today = LocalDate.now()
@@ -76,42 +61,34 @@ object HijriCalendarSync {
             val endIdx = block.indexOf("END:VEVENT")
             val slice = if (endIdx >= 0) block.substring(0, endIdx) else block
             val lines = slice.lines()
-
             var summary: String? = null
             var dtStart: LocalDate? = null
-
             for (line in lines) {
                 when {
                     line.startsWith("SUMMARY") -> {
-                        val idx = line.indexOf(':')
-                        if (idx >= 0) {
-                            summary = unescapeIcs(line.substring(idx + 1).trim())
-                        }
+                        val idx = line.indexOf(\x27:\x27)
+                        if (idx >= 0) summary = unescapeIcs(line.substring(idx + 1).trim())
                     }
                     line.startsWith("DTSTART") -> {
-                        val idx = line.indexOf(':')
-                        if (idx >= 0) {
-                            dtStart = parseIcsDate(line.substring(idx + 1).trim())
-                        }
+                        val idx = line.indexOf(\x27:\x27)
+                        if (idx >= 0) dtStart = parseIcsDate(line.substring(idx + 1).trim())
                     }
                 }
             }
-
             if (summary != null && dtStart != null && !dtStart.isBefore(today.minusDays(1))) {
                 events += CalendarFeedEvent(title = summary, date = dtStart, source = sourceLabel)
             }
         }
-
         return events.sortedBy { it.date }
     }
 
     private fun parseIcsDate(raw: String): LocalDate? {
-        val clean = raw.substringBefore('Z')
+        val clean = raw.substringBefore(\x27Z\x27)
         return runCatching {
             when {
                 clean.length == 8 -> LocalDate.parse(clean, DateTimeFormatter.BASIC_ISO_DATE)
-                clean.contains('T') && clean.length >= 15 -> {
-                    val dt = LocalDateTime.parse(clean.take(15), DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss"))
+                clean.contains(\x27T\x27) && clean.length >= 15 -> {
+                    val dt = LocalDateTime.parse(clean.take(15), DateTimeFormatter.ofPattern("yyyyMMdd\x27T\x27HHmmss"))
                     dt.atZone(ZoneId.systemDefault()).toLocalDate()
                 }
                 else -> OffsetDateTime.parse(raw).toLocalDate()
@@ -120,11 +97,12 @@ object HijriCalendarSync {
     }
 
     private fun unescapeIcs(value: String): String =
-        value.replace("\n", " ")
-            .replace("\N", " ")
-            .replace("\,", ",")
-            .replace("\;", ";")
-            .replace("\\", "\")
+        value
+            .replace("\\n", " ")
+            .replace("\\N", " ")
+            .replace("\\,", ",")
+            .replace("\\;", ";")
+            .replace("\\\\", "\\")
 
     fun daysFromToday(date: LocalDate): Long = ChronoUnit.DAYS.between(LocalDate.now(), date)
 }
